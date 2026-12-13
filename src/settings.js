@@ -1,7 +1,7 @@
 import { get_categories, generate_new_token } from "./api.js"
 
 export { setup, set_status, get_category_id }
-export { current_category, session_token, difficulty, current_type, game_status }
+export { current_category, session_token, difficulty, current_type, game_status, categories }
 
 
 let session_token = sessionStorage.getItem("token")

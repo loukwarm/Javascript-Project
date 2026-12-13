@@ -18,14 +18,13 @@ async function get_data(){
 } 
 
 async function generate_new_token() {
-    let token = await make_request("https://opentdb.com/api_token.php?command=request")
+    let token = await make_request(URL + "api_token.php?command=request")
     return token.token
 }
 
 
 async function fetch_questions(category_id = 11, difficulty = "easy", type = "multiple", amount = 10) {
-    let link = `https://opentdb.com/api.php?amount=${amount}&category=${category_id}&diffuculty=${difficulty},&type=${type}&token=${session_token}`;
+    let link = URL + `api.php?amount=${amount}&category=${category_id}&diffuculty=${difficulty},&type=${type}&token=${session_token}`;
     let questions = await make_request(link);
-    console.log(questions.results)
-    return questions
+    return questions.results
 }

@@ -15,6 +15,9 @@ async function reload() {
         case 0:
             render_main_page()
             break;
+        case 1:
+            start_game()
+            break;
     }
 }
 

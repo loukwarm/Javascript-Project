@@ -54,4 +54,5 @@ async function create_token() {
 
 function set_status(status = 0) {
     game_status = status
+    sessionStorage.setItem("status", game_status)
 }

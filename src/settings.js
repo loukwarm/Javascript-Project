@@ -1,29 +1,57 @@
-import { get_catagories } from "./api.js"
-export { setup }
-export { catagories, session_token }
+import { get_categories, generate_new_token } from "./api.js"
+
+export { setup, set_status, get_category_id }
+export { current_category, session_token, difficulty, current_type, game_status }
 
 
 let session_token = sessionStorage.getItem("token")
 
-let catagories = {}
+let categories = {}
+let current_category = 11
+
+let difficulties = ["easy", "medium", "hard"]
+let difficulty = "easy"
+
+let question_types = ["multiple", "boolean"]
+let current_type = "multiple"
+
+
+let game_status = Number(sessionStorage.getItem("status"))
 
 async function setup() {
-    await create_catagories();
+    if (Number.isNaN(game_status)){
+        game_status = 0
+    };
+    sessionStorage.setItem("status", game_status)
 
-    console.log(session_token);
-    if (session_token == null) {
-        session_token = crypto.getRandomValues(new Uint32Array(1))[0];
-    }
-    session_token = Number(session_token)
-    sessionStorage.setItem("token", session_token)
+    await create_categories();
+    create_token()
 
 }
 
-async function create_catagories() {
-    let data = await get_catagories()
+
+async function create_categories() {
+    let data = await get_categories()
     for (let i = 0; i < data.length; i++) {
         let item = data[i]
-        catagories[item.name] = item.id
+        categories[item.name] = item.id
     };
-    console.log(catagories)
+    console.log(categories)
+}
+
+function get_category_id(category) {
+    return categories[category]
+}
+
+
+async function create_token() {
+    if (session_token == null || Number.isNaN(session_token)) {
+        session_token = await generate_new_token() 
+    }
+    sessionStorage.setItem("token", session_token)
+}
+
+
+function set_status(status = 0) {
+    game_status = status
 }

@@ -2,13 +2,13 @@ import { make_request } from "./make-request.js"
 import { endpointRequest } from "./make-request.js"
 import { session_token } from "./settings.js"
 
-export { get_data, get_catagories }
+export { get_data, get_categories, generate_new_token, fetch_questions }
 
 
 const URL = "https://opentdb.com/"
 
-async function get_catagories() {
-    var json = await make_request(URL + "api_category.php")
+async function get_categories() {
+    let json = await make_request(URL + "api_category.php")
     return json.trivia_categories
 }
 
@@ -17,7 +17,15 @@ async function get_data(){
     
 } 
 
+async function generate_new_token() {
+    let token = await make_request("https://opentdb.com/api_token.php?command=request")
+    return token.token
+}
 
-async function fetch_question(catagory_id, difficulty, type) {
-    
+
+async function fetch_questions(category_id = 11, difficulty = "easy", type = "multiple", amount = 10) {
+    let link = `https://opentdb.com/api.php?amount=${amount}&category=${category_id}&diffuculty=${difficulty},&type=${type}&token=${session_token}`;
+    let questions = await make_request(link);
+    console.log(questions.results)
+    return questions
 }

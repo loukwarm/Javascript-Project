@@ -39,6 +39,7 @@ async function create_categories() {
     console.log(categories)
 }
 
+
 function get_category_id(category) {
     return categories[category]
 }
@@ -71,11 +72,13 @@ function set_category(category_id = 11) {
     }
 }
 
+
 function set_difficulty(name = "easy") {
     if (difficulties.includes(name)){
         difficulty = name
     }
 }
+
 
 function set_type() {
 

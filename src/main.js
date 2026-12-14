@@ -1,11 +1,12 @@
-import { get_categories, get_data, fetch_questions } from "./api.js";
-import { game_status, setup, set_status, set_game_properties } from "./settings.js";
+import { game_status, setup as settings_setup, set_status, set_game_properties } from "./settings.js";
 import { rules as render_rules} from "./components.js"
 import { start_game } from "./game.js";
 
+export { reload }
+
 
 async function init() {
-    await setup()
+    await settings_setup()
     await reload()
 }
 
@@ -20,6 +21,9 @@ async function reload() {
         case 1:
             start_game()
             render_game()
+            break;
+        case 2:
+            render_main_page()
             break;
     }
 }
@@ -52,7 +56,6 @@ function grab_rules() {
 async function create_gamespace() {
     set_status(1);
     grab_rules();
-    start_game();
     reload();
 }
 

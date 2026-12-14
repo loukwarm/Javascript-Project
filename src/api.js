@@ -23,8 +23,11 @@ async function generate_new_token() {
 }
 
 
-async function fetch_questions(category_id = 11, difficulty = "easy", type = "multiple", amount = 10) {
+async function fetch_questions(category_id = 11, difficulty = "easy", type = "multiple", amount = 2) {
+    console.log("fetched questions")
     let link = URL + `api.php?amount=${amount}&category=${category_id}&diffuculty=${difficulty},&type=${type}&token=${session_token}`;
     let questions = await make_request(link);
-    return questions.results
+    if (questions) {
+        return questions.results
+    }
 }

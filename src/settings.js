@@ -3,6 +3,8 @@ import { get_categories, generate_new_token } from "./api.js"
 export { setup, set_status, get_category_id, set_game_properties }
 export { current_category, session_token, difficulty, current_type, game_status, categories }
 
+// This is the script that handles most of the session storage logic.
+// It also stores gamesettings before the game starts
 
 let session_token = sessionStorage.getItem("token")
 

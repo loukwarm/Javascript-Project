@@ -1,8 +1,14 @@
 export {make_request, endpointRequest}
 
+
+let requests = 0
+
+
 async function make_request(url) {
+    console.log("REQUEST MADE")
     try{
         const response = await fetch(url);
+        requests += 1
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
         }
@@ -26,5 +32,6 @@ async function endpointRequest(url, endpoint, options) {
         return result;
     } catch(error) {
         console.error(error.message);
+        
     }
 }

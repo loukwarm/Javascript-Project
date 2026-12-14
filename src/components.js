@@ -6,18 +6,24 @@ export { rules, buttons }
 function rules() {
     return `
     <ul id="rule list">
+    <li>
     <select name="difficulty" id="difficulty_select">
         <option value="easy">Easy</option>
         <option value="medium">Medium</option>
         <option value="hard">Hard</option>
     </select>
+    </li>
+    <li>
     <select name="category" id="category_select">
         ${items()}
     </select>
+    </li>
+    <li>
     <select name="type" id="type_select">
         <option value="multiple">Multiple Choice</options>
         <option value="boolean">True/False</options>
     </select>
+    </li>
     </ul>`;
 }
 

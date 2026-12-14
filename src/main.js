@@ -9,6 +9,7 @@ async function init() {
     await reload()
 }
 
+
 async function reload() {
     // DO ANIMATIONS HERE
     document.getElementById("content").innerHTML = ""
@@ -34,8 +35,9 @@ function render_main_page() {
     });
 }
 
+
 function render_game() {
-    document.getElementById("content").innerHTML = "";
+    document.getElementById("content").innerHTML = `<div id="gamespace"></div>`;
 }
 
 

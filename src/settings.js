@@ -56,3 +56,20 @@ function set_status(status = 0) {
     game_status = status
     sessionStorage.setItem("status", game_status)
 }
+
+
+function set_category(category_id = 11) {
+    if (Object.values(categories).includes(category_id)){
+        current_category = category_id
+    }
+}
+
+function set_difficulty(name = "easy") {
+    if (difficulties.includes(name)){
+        difficulty = name
+    }
+}
+
+function set_type() {
+
+}

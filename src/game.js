@@ -1,19 +1,27 @@
 import { get_category_id, difficulty, current_category, current_type } from "./settings.js"
 import { fetch_questions } from "./api.js"
 import { } from "./animations.js"
-export { start_game }
+export { start_game, render_question }
 
 
 let questions
+let answer_history = []
 let current_question = Number(sessionStorage.getItem("current question"))
 
 async function start_game() {
-    setup()
+    await setup()
+    render_question()
 }
+
+function render_question() {
+
+}
+
 
 async function setup() {
     questions = JSON.parse(sessionStorage.getItem("questions"));
     if (questions == null) {
+        grab_rules()
         let new_questions = await (fetch_questions(current_category, difficulty, current_type, 10))
         questions = new_questions
         sessionStorage.setItem("questions", JSON.stringify(questions));
@@ -27,6 +35,13 @@ async function setup() {
     console.log(questions[current_question]);
 }
 
+function grab_rules() {
+    let type_select = document.getElementById("type_select");
+    let difficulty_select = document.getElementById("difficulty_select")
+    let category_select = document.getElementById("category_select")
+}
+
+
 function set_question(idx = 0) {
     current_question = idx;
     sessionStorage.setItem("current question", idx)
@@ -34,5 +49,6 @@ function set_question(idx = 0) {
 
 
 function advance_question() {
-
+    set_question(current_question + 1)
+    render_question()
 }

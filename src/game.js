@@ -1,6 +1,7 @@
 import { get_category_id, difficulty, current_category, current_type } from "./settings.js"
 import { fetch_questions } from "./api.js"
 import { } from "./animations.js"
+import {} from "./helper.js"
 export { start_game, render_question }
 
 
@@ -11,9 +12,25 @@ let current_question = Number(sessionStorage.getItem("current question"))
 async function start_game() {
     await setup()
     render_question()
+
 }
 
 function render_question() {
+    let string = questions[current_question].question
+
+    document.getElementById("gamespace").innerHTML = `
+    <h1>${string}</h1>
+    <div id="answers">
+        ${buttons()}
+    </div>
+    `;
+    
+}
+
+function buttons() {
+    let object = questions[current_question]
+    let answer = object.correct_answer
+    let other_answer = object.incorrect_answers
 
 }
 
@@ -21,7 +38,6 @@ function render_question() {
 async function setup() {
     questions = JSON.parse(sessionStorage.getItem("questions"));
     if (questions == null) {
-        grab_rules()
         let new_questions = await (fetch_questions(current_category, difficulty, current_type, 10))
         questions = new_questions
         sessionStorage.setItem("questions", JSON.stringify(questions));
@@ -33,12 +49,6 @@ async function setup() {
 
 
     console.log(questions[current_question]);
-}
-
-function grab_rules() {
-    let type_select = document.getElementById("type_select");
-    let difficulty_select = document.getElementById("difficulty_select")
-    let category_select = document.getElementById("category_select")
 }
 
 

@@ -1,6 +1,6 @@
 import { get_categories, generate_new_token } from "./api.js"
 
-export { setup, set_status, get_category_id }
+export { setup, set_status, get_category_id, set_game_properties }
 export { current_category, session_token, difficulty, current_type, game_status, categories }
 
 
@@ -55,6 +55,13 @@ async function create_token() {
 function set_status(status = 0) {
     game_status = status
     sessionStorage.setItem("status", game_status)
+}
+
+
+function set_game_properties(new_type = current_type, new_category = current_category, new_difficulty = difficulty) {
+    set_category(new_category)
+    set_difficulty(new_difficulty)
+    set_type(new_type)
 }
 
 

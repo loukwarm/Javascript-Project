@@ -1,7 +1,7 @@
 import { get_category_id, difficulty, current_category, current_type } from "./settings.js"
 import { fetch_questions } from "./api.js"
 import { } from "./animations.js"
-import {} from "./helper.js"
+import { buttons } from "./components.js"
 export { start_game, render_question }
 
 
@@ -21,17 +21,11 @@ function render_question() {
     document.getElementById("gamespace").innerHTML = `
     <h1>${string}</h1>
     <div id="answers">
-        ${buttons()}
+        ${buttons(questions[current_question])}
     </div>
+    <button>next</button>
     `;
     
-}
-
-function buttons() {
-    let object = questions[current_question]
-    let answer = object.correct_answer
-    let other_answer = object.incorrect_answers
-
 }
 
 

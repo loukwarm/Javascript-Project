@@ -1,5 +1,6 @@
 import { categories } from "./settings.js"
-export { rules }
+import { shuffle_array } from "./helper.js"
+export { rules, buttons }
 
 
 function rules() {
@@ -26,4 +27,27 @@ function items() {
     console.log(keys)
     keys.map((a) => string += `<option value="${categories[a]}">${a}</option> \n`)
     return string
+}
+
+
+function buttons(question) {
+    let correct = question.correct_answer;
+    let other_answer = question.incorrect_answers;
+    console.log(other_answer)
+
+
+    let answers = [correct]
+    other_answer.map((a) => {answers.push(a)})
+    answers = shuffle_array(answers)
+
+
+    let elements = "" 
+    answers.map((a) => {
+        if (a == correct) {
+            elements += `<button class="answer" id="correct">${a}</button> \n`
+        } else {
+            elements += `<button class="answer">${a}</button> \n`
+        }
+    });
+    return elements
 }

@@ -6,7 +6,7 @@ export {shuffle_array}
 // code taken from Stackoverflow, and edited by reccomendation of other user responses
 // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
 function shuffle_array(array) {
-    if (typeof array != Array) {
+    if (!Array.isArray(array)) {
         console.error(`Error: Tried to shuffle non array object. Passed parameter is type: ${typeof array}`)
         return array
     }

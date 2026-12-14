@@ -80,6 +80,8 @@ function set_difficulty(name = "easy") {
 }
 
 
-function set_type() {
-
+function set_type(new_type = "boolean") {
+    if (["boolean", "multiple"].includes(new_type)){
+        current_type = new_type
+    }
 }

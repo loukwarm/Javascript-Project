@@ -17,6 +17,8 @@ let difficulty = "easy"
 let question_types = ["multiple", "boolean"]
 let current_type = "multiple"
 
+let history = []
+
 
 let game_status = Number(sessionStorage.getItem("status"))
 

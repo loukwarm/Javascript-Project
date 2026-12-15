@@ -7,7 +7,7 @@ export { start_game, render_question }
 
 
 let questions
-let answer_history = []
+let answer_history = {}
 let current_question = Number(sessionStorage.getItem("current question"))
 
 async function start_game() {
@@ -42,20 +42,29 @@ function render_question() {
 async function render_overlay(correct = false) {
     let old = document.getElementById("overlay")
     if (old) {
-        old.dele
+        old.remove()
     }
+    let correct_answer = questions[current_question].correct_answer
 
     let header = "Incorrect"
+    let substring = `The correct answer is: <br> ${correct_answer}`
+    let colour = "red"
     if (correct) {
         header = "Correct"
+        colour = "green"
+        substring = "Great job!"
     }
 
-    document.innerHTML += `
-    <div id="overlay">
-    <h1>${header}</h2>
-    <h2>SECONDARY</h2>
+    document.body.innerHTML += `
+    <div style="background-color: ${colour};" id="overlay">
+        <h1>${header}</h2>
+        <h2>${substring}</h2>
     </div>
     `;
+    setTimeout(() => {
+        let item = document.getElementById("overlay")
+        item.remove()
+    }, 1500);
 }
 
 
@@ -79,7 +88,9 @@ async function setup() {
 
 
 function enter_answer(button) {
-    render_overlay(questions[current_question].correct_answer == button.innerHTML)
+    let correct = questions[current_question].correct_answer == button.innerHTML
+
+    render_overlay(correct)
     advance_question()
 }
 

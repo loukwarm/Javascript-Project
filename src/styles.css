@@ -85,13 +85,13 @@ button:active {
     top: 50%;
     align-content: center;
     animation-name: overlay_enter;
-    animation-duration: 1.5s;
-    z-index: 1000050;
+    animation-duration: 2.5s;
+    z-index: 250;
 }
 
 @keyframes overlay_enter {
-    0% {width: 100vw; height: 0vh; top: 50%;}
-    50% {width: 100vw; height: 100vh; top: 0;}
+    0% {width: 100vw; height: 0vh; top: 50%;opacity: 40%;}
+    25% {width: 100vw; height: 100vh; top: 0; opacity: 100%;}
     80% {width: 100vw; height: 100vh; top: 0; opacity: 100%;}
     100% {width: 100vw; height: 0vh; top: 50%; opacity: 0%;}
 }

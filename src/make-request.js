@@ -5,7 +5,6 @@ let requests = 0
 
 
 async function make_request(url) {
-    console.log("REQUEST MADE")
     try{
         const response = await fetch(url);
         requests += 1

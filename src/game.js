@@ -64,7 +64,7 @@ async function render_overlay(correct = false) {
     setTimeout(() => {
         let item = document.getElementById("overlay")
         item.remove()
-    }, 1500);
+    }, 2500);
 }
 
 

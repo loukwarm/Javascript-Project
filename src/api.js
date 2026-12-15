@@ -4,6 +4,8 @@ import { session_token } from "./settings.js"
 
 export { get_data, get_categories, generate_new_token, fetch_questions }
 
+// script that bridges the gap between the other modules and the make request module.
+
 
 const URL = "https://opentdb.com/"
 
@@ -12,7 +14,7 @@ async function get_categories() {
     return json.trivia_categories
 }
 
-
+// Don't remember what this script was going to be used for exactly, but it's here!
 async function get_data(){
     
 } 

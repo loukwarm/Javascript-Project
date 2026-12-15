@@ -3,7 +3,7 @@ export {make_request, endpointRequest}
 
 let requests = 0
 
-
+// I wanted to add a throttle here to stop the project from being able to get a 429 error, it does not handle it properly.
 async function make_request(url) {
     try{
         const response = await fetch(url);

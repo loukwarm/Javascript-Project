@@ -3,6 +3,8 @@ import { shuffle_array } from "./helper.js"
 export { rules, buttons }
 
 
+// I thought it'd be cleaner to put all the mapped elements here. A few sections in the game script should be moved here for consistency.
+
 function rules() {
     return `
     <ul id="rule list">

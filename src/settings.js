@@ -5,6 +5,7 @@ export { current_category, session_token, difficulty, current_type, game_status,
 
 // This is the script that handles most of the session storage logic.
 // It also stores gamesettings before the game starts
+// It was planned to also keep the localstorage game history logic here.
 
 let session_token = sessionStorage.getItem("token")
 

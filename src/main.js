@@ -4,6 +4,10 @@ import { start_game } from "./game.js";
 
 export { reload }
 
+// i will not this was made in about three days. I have been very busy with my other courses, and i have not had the time nor the drive to put much thought into this project.
+// I had originally intended to make a more unique ambitious project, but i could never figure out what it was that i wanted to make.
+// Making something like a game or a personal website is easy, i know what i need there. But making something that solves a theoretical "issue" i couldn't figure out was incredibly perplexing.
+// I'm a little dissapointed, but also a little happy this is where i got with the little time i was able to allocate. And i'm happy no AI was used to make this project.
 
 async function init() {
     await settings_setup()

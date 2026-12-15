@@ -39,6 +39,26 @@ function render_question() {
 }
 
 
+async function render_overlay(correct = false) {
+    let old = document.getElementById("overlay")
+    if (old) {
+        old.dele
+    }
+
+    let header = "Incorrect"
+    if (correct) {
+        header = "Correct"
+    }
+
+    document.innerHTML += `
+    <div id="overlay">
+    <h1>${header}</h2>
+    <h2>SECONDARY</h2>
+    </div>
+    `;
+}
+
+
 async function setup() {
     questions = JSON.parse(sessionStorage.getItem("questions"));
     if (questions == null) {
@@ -59,12 +79,7 @@ async function setup() {
 
 
 function enter_answer(button) {
-    if (questions[current_question].correct_answer == button.innerHTML){
-        console.log("CORRECT")
-    } else {
-        console.log('WRONG')
-    }
-
+    render_overlay(questions[current_question].correct_answer == button.innerHTML)
     advance_question()
 }
 

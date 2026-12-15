@@ -49,11 +49,7 @@ function buttons(question) {
 
     let elements = "" 
     answers.map((a) => {
-        if (a == correct) {
-            elements += `<button class="answer" id="correct">${a}</button> \n`
-        } else {
-            elements += `<button class="answer">${a}</button> \n`
-        }
+        elements += `<button class="answer">${a}</button> \n`
     });
     return elements
 }

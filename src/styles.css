@@ -48,12 +48,13 @@ button:active {
     padding: 20px;
     font-weight:bold;
     margin: 5px;
-    font-size: 24px;
+    align-self:safe;
 }
 
 #answers {
     display: flex;
     flex-direction: column;
+    margin-top: 10%;
 }
 
 
@@ -61,15 +62,18 @@ button:active {
     padding: 100px;
     margin-bottom: 50vh;
     background-color: cadetblue !important;
+    height: 40vh;
 }
 
 
 #gamespace {
-    margin: 20px;
+    margin: 20px;  
     padding: 20px;
     align-self: center;
     height: 80vh;
     background-color: blueviolet;
+    left: 50%;
+    top: 50%;
 }
 
 
